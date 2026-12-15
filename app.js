@@ -4,6 +4,10 @@ const session = require('express-session');
 const { randomBytes } = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 const app = express();
+if (process.env.RENDER === 'true') {
+    app.set('trust proxy', 1);
+    process.env.TZ = 'Asia/Seoul';
+}
 const db = new DatabaseSync(process.env.NODE_ENV === 'test' ? ':memory:' : 'board.db');
 
 db.exec(`
@@ -31,6 +35,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 app.use(session({
     secret: randomBytes(32).toString('hex'),
+    cookie: { sameSite: 'lax', secure: 'auto' },
     resave: false,
     saveUninitialized: false
 }));
@@ -181,6 +186,7 @@ app.post('/board/:idx/delete', authorOnly, (req, res) => {
 });
 
 if (require.main === module) {
-    app.listen(3000, () => console.log('서버 실행: http://localhost:3000'));
+    const port = Number(process.env.PORT || 3000);
+    app.listen(port, '0.0.0.0', () => console.log('서버 실행 포트:', port));
 }
 module.exports = app;

@@ -9,6 +9,9 @@
 <body>
 <main class="register">
     <h1>회원가입</h1>
+    <% if (process.env.RENDER === 'true') { %>
+        <p class="meta">수업 시연용으로 서버가 재시작되면 계정과 글이 사라질 수 있습니다. 예시 이름과 이메일, 시연 전용 비밀번호를 사용해 주세요.</p>
+    <% } %>
     <% if (error) { %><p role="alert"><%= error %></p><% } %>
     <form method="post" action="/register">
         <label>아이디<input name="userid" autocomplete="username" required></label>
