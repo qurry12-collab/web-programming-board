@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= heading %> | 수업 게시판</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="list">
+    <header>
+        <a class="brand" href="/board">수업 게시판</a>
+        <form method="post" action="/logout">
+            <%= userid %>님 <button class="light">로그아웃</button>
+        </form>
+    </header>

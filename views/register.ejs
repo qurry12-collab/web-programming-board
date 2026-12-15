@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>회원가입 | 수업 게시판</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="register">
+    <h1>회원가입</h1>
+    <% if (error) { %><p role="alert"><%= error %></p><% } %>
+    <form method="post" action="/register">
+        <label>아이디<input name="userid" autocomplete="username" required></label>
+        <label>비밀번호<input type="password" name="passwd" autocomplete="new-password" required></label>
+        <label>이름<input name="name" autocomplete="name" required></label>
+        <label>이메일<input type="email" name="email" autocomplete="email" required></label>
+        <button>회원가입</button>
+    </form>
+    <a href="/login">로그인으로 돌아가기</a>
+</main>
+</body>
+</html>

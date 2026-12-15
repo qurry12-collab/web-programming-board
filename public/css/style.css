@@ -1,0 +1,43 @@
+body { margin: 0; background: #f3f6fa; color: #203149; font: 16px/1.6 sans-serif; }
+main { max-width: 360px; margin: 8vh auto; padding: 32px; background: white; border-radius: 12px; }
+h1 { margin: 0 0 24px; font-size: 26px; }
+input, button { box-sizing: border-box; width: 100%; font: inherit; padding: 10px; border-radius: 6px; }
+input { display: block; margin: 4px 0 16px; border: 1px solid #b9c6d6; }
+button { background: #2356a4; color: white; border: 0; cursor: pointer; }
+button:hover { background: #183f7b; }
+a { display: inline-block; margin-top: 16px; color: #2356a4; }
+[role="alert"] { color: #ae2727; }
+.list { max-width: 860px; }
+.list { overflow-wrap: anywhere; }
+.list a { margin: 0; text-decoration: none; }
+.list a:hover { text-decoration: underline; }
+.list button, .button { width: auto; padding: 7px 14px; white-space: nowrap; }
+.button { background: #2356a4; color: white; border-radius: 6px; }
+.light { background: #edf3fa; color: #2356a4; margin-left: 8px; }
+.light:hover { background: #dbe7f7; }
+.danger { background: #ae2727; }
+header, .row, .search, nav { display: flex; align-items: center; gap: 10px; }
+header, .row { justify-content: space-between; flex-wrap: wrap; margin-bottom: 20px; }
+header { border-bottom: 1px solid #dae2eb; padding-bottom: 16px; }
+.brand { font-size: 20px; font-weight: bold; }
+.row h1, article h1 { margin: 0; }
+small, .meta { font-size: 14px; color: #556781; font-weight: normal; }
+.search input { margin: 0; min-width: 0; max-width: 360px; padding: 7px; }
+.search a, .date { white-space: nowrap; }
+.subject { text-align: left; width: 48%; }
+.subject a { color: #203149; display: block; }
+nav { justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+nav a { padding: 4px 9px; }
+[aria-current="page"] { background: #2356a4; color: white; border-radius: 5px; }
+textarea { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; border: 1px solid #b9c6d6; border-radius: 6px; resize: vertical; margin: 4px 0 16px; }
+.content { white-space: pre-wrap; min-height: 180px; margin: 20px 0; padding: 24px 0; border-block: 1px solid #dae2eb; }
+table { width: 100%; margin-top: 16px; border-collapse: collapse; }
+th { background: #edf3fa; white-space: nowrap; }
+th, td { padding: 10px; text-align: center; border-bottom: 1px solid #dae2eb; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+    .date { display: none; }
+    .list { font-size: 14px; }
+    nav { gap: 2px; }
+    main { margin: 20px 10px; padding: 16px; }
+    th, td { padding: 6px; }
+}

@@ -1,0 +1,15 @@
+<% const heading = post.idx ? '글 수정' : '글쓰기'; %>
+<%- include('header', { heading }) %>
+    <h1><%= heading %></h1>
+    <% if (error) { %><p role="alert"><%= error %></p><% } %>
+    <form method="post">
+        <label>제목<input name="title" maxlength="100" value="<%= post.title %>" required></label>
+        <label>본문<textarea name="content" rows="12" required><%= post.content %></textarea></label>
+        <div class="row">
+            <a href="<%= listUrl(page) %>">목록으로</a>
+            <button><%= post.idx ? '수정 완료' : '등록' %></button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

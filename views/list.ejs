@@ -1,0 +1,37 @@
+<%- include('header', { heading: '글 목록' }) %>
+    <div class="row">
+        <h1><%= q ? '검색 결과' : '전체 글' %> <small><%= total %>건</small></h1>
+        <a class="button" href="/board/write<%= query %>">글쓰기</a>
+    </div>
+    <form class="search" action="/board">
+        <input type="search" name="q" aria-label="제목 또는 본문 검색" placeholder="제목 또는 본문 검색" value="<%= q %>">
+        <button>검색</button>
+        <% if (q) { %><a href="/board">전체 보기</a><% } %>
+    </form>
+    <table>
+        <thead><tr><th>번호</th><th>제목</th><th>작성자</th><th class="date">작성일</th><th>조회</th></tr></thead>
+        <tbody>
+        <% if (!posts.length) { %>
+            <tr><td colspan="5"><%= q ? '검색 결과가 없습니다.' : '등록된 게시글이 없습니다.' %></td></tr>
+        <% } %>
+        <% posts.forEach(post => { %>
+            <tr>
+                <td><%= post.idx %></td>
+                <td class="subject"><a href="/board/<%= post.idx %><%= query %>"><%= post.title %></a></td>
+                <td><%= post.userid %></td>
+                <td class="date"><%= post.reg_date.slice(0, 10) %></td>
+                <td><%= post.hit %></td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+    <nav aria-label="목록 페이지">
+        <% if (page > 1) { %><a href="<%= listUrl(page-1) %>">이전</a><% } %>
+        <% for (let n = Math.max(1,page-2); n <= Math.min(pages,page+2); n++) { %>
+            <a aria-current="<%= n === page ? 'page' : 'false' %>" href="<%= listUrl(n) %>"><%= n %></a>
+        <% } %>
+        <% if (page < pages) { %><a href="<%= listUrl(page+1) %>">다음</a><% } %>
+    </nav>
+</main>
+</body>
+</html>

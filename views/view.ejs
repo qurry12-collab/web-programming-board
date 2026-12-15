@@ -1,0 +1,19 @@
+<%- include('header', { heading: '글보기' }) %>
+    <article>
+        <h1><%= post.title %></h1>
+        <div class="meta"><%= post.userid %> · <%= post.reg_date %> · 조회 <%= post.hit %></div>
+        <div class="content"><%= post.content %></div>
+    </article>
+    <div class="row">
+        <a href="<%= listUrl(page) %>">목록으로</a>
+        <% if (post.userid === userid) { %>
+            <form method="post" action="/board/<%= post.idx %>/delete<%= query %>"
+                  onsubmit="return confirm('이 게시글을 삭제하시겠습니까?')">
+                <a class="button" href="/board/<%= post.idx %>/edit<%= query %>">수정</a>
+                <button class="danger">삭제</button>
+            </form>
+        <% } %>
+    </div>
+</main>
+</body>
+</html>
